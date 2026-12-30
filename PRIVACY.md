@@ -2,6 +2,8 @@
 
 Free Range Sudoku collects nothing about you.
 
+"The developer" below means the company shown as the seller on the App Store. This app has no connection to any health service or health data.
+
 _Last updated: December 30, 2026_
 
 ## What stays on your device

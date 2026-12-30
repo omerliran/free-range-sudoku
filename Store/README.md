@@ -6,7 +6,7 @@ Everything App Store Connect asks for. `python3 Store/check.py` checks it agains
 
 | Question | Answer |
 |---|---|
-| Bundle ID | `com.omerliran.freerangesudoku` |
+| Bundle ID | `com.omerliran.freerange` |
 | Primary category | Games: Puzzle, Board |
 | Price | Free, no in-app purchases |
 | App privacy | Data Not Collected |
