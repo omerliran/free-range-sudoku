@@ -17,11 +17,15 @@ need(all(len(w) > 2 and w == w.strip() for w in words) and len(set(words)) == le
 need(not set(words) & set(text("name").lower().split()), "keywords don't repeat the name")
 for url in ("support_url", "privacy_url"): need(text(url).startswith("https://"), url)
 
-sizes = {"iphone-6.9": {(1260, 2736), (1290, 2796), (1320, 2868)}, "ipad-13": {(2064, 2752), (2048, 2732)}}
+sizes = {"iphone-6.3": {(1179, 2556), (1206, 2622)}, "iphone-6.9": {(1260, 2736), (1290, 2796), (1320, 2868)},
+         "ipad-13": {(2064, 2752), (2048, 2732)}}
 for folder, allowed in sizes.items():
     shots = sorted((here / "screenshots" / folder).glob("*.png"))
     need(1 <= len(shots) <= 10, f"{folder}: {len(shots)} screenshots (1 to 10 allowed)")
     for s in shots:
         head = s.read_bytes()[:26]
         need(struct.unpack(">II", head[16:24]) in allowed and head[25] == 2, f"{folder}/{s.name}: accepted size, no transparency")
+for name, size in [("header", (3840, 1646)), ("search", (3840, 2560))]:
+    head = (here / "artwork" / f"{name}.png").read_bytes()[:26]
+    need(struct.unpack(">II", head[16:24]) == size and head[25] == 2, f"artwork/{name}.png: accepted size, no transparency")
 sys.exit(bool(bad))

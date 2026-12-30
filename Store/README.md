@@ -30,4 +30,14 @@ TEST_RUNNER_DEMO_DATA=/tmp/demo xcodebuild test -project Sudoku.xcodeproj -schem
 xcrun xcresulttool export attachments --path /tmp/shots.xcresult --output-path /tmp/shots
 ```
 
-Use a 13-inch iPad for the second set, and a fresh demo folder each time, because the test plays from it.
+Run it on three simulators: iPhone 18 Pro for `iphone-6.3`, iPhone 18 Pro Max for `iphone-6.9`, and a 13-inch iPad for `ipad-13`. App Store Connect asks for the 6.3-inch and iPad sets. Use a fresh demo folder each time, because the test plays from it.
+
+## Remake the header and search images
+
+These are optional, and only show on iOS 27 and iPadOS 27 or later. They have no words in them, so they work in every language. From `iOS/`:
+
+```bash
+swift Tools/make-store-art.swift ../Store/artwork
+```
+
+Add `guides` to the end, with a different folder, to see Apple's safe areas drawn on top. In App Store Connect they go under Header and Search Results on the version page.
