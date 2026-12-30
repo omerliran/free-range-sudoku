@@ -1,0 +1,10 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/
+iOS/build/
+iOS/Config/Local.xcconfig
+Android/.gradle/
+Android/build/
+Android/local.properties

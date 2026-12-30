@@ -1,0 +1,17 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test SudokuKit
+        run: swift test -c release -Xswiftc -enable-testing
+        working-directory: iOS/SudokuKit
+      - name: Build the app
+        run: xcodebuild build -project iOS/Sudoku.xcodeproj -scheme Sudoku -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
