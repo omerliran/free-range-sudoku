@@ -20,10 +20,11 @@ Mistakes never end a game, hints are unlimited, and nothing nags you to come bac
 
 You need a recent Xcode. Open `iOS/Sudoku.xcodeproj`, choose a simulator and run. There are no third-party dependencies.
 
-To run on your own device, create `iOS/Config/Local.xcconfig` with your team ID:
+To run on your own device, create `iOS/Config/Local.xcconfig` with your team ID and an app ID of your own:
 
 ```
 DEVELOPMENT_TEAM = YOURTEAMID
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.sudoku
 ```
 
 ## Test it

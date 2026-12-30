@@ -1,9 +1,10 @@
 // The app's public name lives here and nowhere else.
 APP_DISPLAY_NAME = Free Range Sudoku
-// Set this to an identifier you own before the first App Store upload. It can't change afterwards.
-PRODUCT_BUNDLE_IDENTIFIER = com.example.sudoku
+// Permanent once the app is on the App Store. Don't change it here.
+PRODUCT_BUNDLE_IDENTIFIER = com.omerliran.freerangesudoku
 MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1
 
-// Put DEVELOPMENT_TEAM = YOURTEAMID in Config/Local.xcconfig (ignored by git) to run on a device.
+// To run on your own device, set DEVELOPMENT_TEAM and your own PRODUCT_BUNDLE_IDENTIFIER in
+// Config/Local.xcconfig (ignored by git). It is read last, so it wins.
 #include? "Local.xcconfig"
