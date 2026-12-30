@@ -91,6 +91,55 @@ case "lessons":
         ]
     }
     """)
+case "demo":
+    // Writes sample progress for store screenshots: `sudoku-tool demo /some/empty/folder`
+    let store = try Storage(root: URL(filePath: args[2]))
+    var rng = SplitMix64(seed: 81)
+    func play(_ kind: GameKind, _ d: Difficulty, _ seed: UInt64) -> Game {
+        let puzzle = kind.day.map(Daily.puzzle(on:)) ?? Generator.puzzle(d, seed: seed)
+        var g = Game(puzzle: puzzle, kind: kind)
+        for c in 0..<81 where !g.isGiven(c) {
+            if rng.below(90) == 0 { g.place(puzzle.solution[c] % 9 + 1, at: c) }
+            g.place(puzzle.solution[c], at: c)
+        }
+        g.elapsed = Double(puzzle.difficulty.parSeconds) * (0.45 + Double(rng.below(60)) / 100)
+        return g
+    }
+    let now = Date(), today = DayKey(now)
+    var robin = Profile(name: "Robin", avatar: Avatar(symbol: "bird.fill", color: 1))
+    robin.finishTutorial()
+    for t in Technique.allCases.prefix(11) { robin.read(t) }
+    for back in stride(from: 58, through: 1, by: -1) {
+        let when = now.addingTimeInterval(Double(-back) * 86_400), day = today.adding(-back)
+        if back <= 16 || rng.below(3) > 0 { robin.finish(play(.daily(day), .easy, 0), at: when) }
+        if rng.below(2) == 0 { robin.finish(play(.classic, Difficulty.allCases[rng.below(6)], rng.next()), at: when) }
+    }
+    // A Medium game about halfway through, with notes.
+    var medium = Game(puzzle: Generator.puzzle(.medium, seed: 12), kind: .classic)
+    medium.fillNotes()
+    for _ in 0..<22 { if case .step(let s)? = medium.nextHint() { for m in s.placements { medium.place(m.digit, at: m.cell) }; if s.placements.isEmpty { medium.accept(.step(s)) } } }
+    medium.elapsed = 247
+    // An Expert game whose next move is an X-Wing.
+    var expert: Game?
+    search: for seed in 0..<2000 as Range<UInt64> {
+        var g = Game(puzzle: Generator.puzzle(.expert, seed: seed), kind: .classic)
+        g.fillNotes()
+        while case .step(let s)? = g.nextHint() {
+            if s.technique == .xWing, g.progress > 0.35, s.eliminations.count >= 3 { expert = g; break search }
+            if let m = s.placements.first { g.place(m.digit, at: m.cell) } else { g.accept(.step(s)) }
+        }
+    }
+    expert?.elapsed = 612
+    try store.save(robin)
+    for g in [medium, expert].compactMap({ $0 }) { try store.save(g, for: robin.id) }
+    var sam = Profile(name: "Sam", avatar: Avatar(symbol: "cat.fill", color: 5))
+    sam.settings.theme = .arcade
+    sam.settings.appearance = .dark
+    for i in 0..<6 { sam.finish(play(.classic, .easy, UInt64(i))) }
+    try store.save(sam)
+    try store.save(medium, for: sam.id)
+    try store.saveIndex(order: [robin.id, sam.id], active: robin.id)
+    print("badges", robin.badges.count, "level", robin.stats.level.number, "streak", robin.stats.streak(today: today), "expert", expert != nil)
 default:
-    print("usage: sudoku-tool bench|audit [count] | vectors | lessons")
+    print("usage: sudoku-tool bench|audit [count] | vectors | lessons | demo <folder>")
 }

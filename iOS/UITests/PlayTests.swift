@@ -138,7 +138,11 @@ final class PlayTests: XCTestCase {
     func testProfilesThemesAndTabs() {
         launch()
         tap("I know how to play")
-        tap("Settings"); tap("Arcade"); shot("settings"); tap("Done")
+        tap("Settings"); tap("Arcade"); shot("settings")
+        // Apple requires the privacy policy to be reachable inside the app.
+        let privacy = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Privacy policy'")).firstMatch
+        for _ in 0..<6 where !(privacy.exists && privacy.isHittable) { app.swipeUp() }
+        XCTAssertTrue(privacy.isHittable); shot("about"); tap("Done")
         shot("home-arcade")
         tap("Expert, Wings and fish")
         XCTAssertTrue(app.buttons["Hint"].waitForExistence(timeout: 8))

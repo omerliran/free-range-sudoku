@@ -205,6 +205,9 @@ extension DayKey {
 }
 
 enum AppInfo {
+    // Opened in the browser when tapped. The app itself never goes online.
+    static let source = URL(string: "https://github.com/omerliran/free-range-sudoku")!
+    static let privacy = URL(string: "https://github.com/omerliran/free-range-sudoku/blob/main/PRIVACY.md")!
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Sudoku"
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
 }

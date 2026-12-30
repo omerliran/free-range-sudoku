@@ -52,9 +52,11 @@ struct SettingsScreen: View {
                 }
                 Section {
                     LabeledContent("Version", value: AppInfo.version)
+                    Link("Privacy policy", destination: AppInfo.privacy).foregroundStyle(look.accent)
+                    Link("Help and source code", destination: AppInfo.source).foregroundStyle(look.accent)
                     Button("Reset \(app.profile.name)'s progress", role: .destructive) { confirmReset = true }
                 } header: { Text("About") } footer: {
-                    Text("\(AppInfo.name) is free and open source. It has no ads, purchases or tracking, and nothing you do here leaves this device.")
+                    Text("\(AppInfo.name) is free and open source. It has no ads, purchases or tracking, and it collects nothing about you.")
                 }
                 }
                 .listRowBackground(look.card)

@@ -19,9 +19,9 @@ final class AppModel {
     init() {
         var root = URL.applicationSupportDirectory.appending(path: "Sudoku")
         #if DEBUG
-        // UI tests pass a folder name so they never touch real progress.
-        if let name = ProcessInfo.processInfo.environment["TEST_DATA"] {
-            root = .temporaryDirectory.appending(path: name)
+        // UI tests pass a folder so they never touch real progress.
+        if let path = ProcessInfo.processInfo.environment["TEST_DATA"] {
+            root = path.hasPrefix("/") ? URL(filePath: path) : .temporaryDirectory.appending(path: path)
         }
         #endif
         do { storage = try Storage(root: root) } catch {
